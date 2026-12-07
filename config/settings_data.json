@@ -9,9 +9,6 @@
  */
 {
   "current": {
-    "discount_mode": "percentage",
-    "product_on_sale_accent": "#000000",
-    "show_discount": true,
     "section_vertical_spacing": "xs",
     "button_border_radius": 14,
     "input_border_radius": 0,
@@ -67,7 +64,10 @@
     "checkout_accent_color": "#1b1b1b",
     "checkout_button_color": "#1b1b1b",
     "heading_color": "#1c1c1c",
-    "content_for_index": []
+    "content_for_index": [],
+    "discount_mode": "percentage",
+    "product_on_sale_accent": "#000000",
+    "show_discount": true
   },
   "presets": {
     "Allure": {
