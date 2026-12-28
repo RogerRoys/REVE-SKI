@@ -14,12 +14,6 @@
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
-        "message_new_season": {
-          "type": "message",
-          "settings": {
-            "text": "HOLIDAY SALE — 15% off all styles"
-          }
-        },
         "message_shipping": {
           "type": "message",
           "disabled": true,
@@ -35,7 +29,6 @@
         }
       },
       "block_order": [
-        "message_new_season",
         "message_shipping",
         "message_returns"
       ],
