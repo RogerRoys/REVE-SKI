@@ -78,7 +78,7 @@
     }
 
     #shopify-section-{{ section.id }} .announcement-bar__carousel {
-      grid-column: 2;
+      grid-column: {% if section.blocks.size > 1 %}2{% else %}1{% endif %};
       max-width: none;
     }
 
