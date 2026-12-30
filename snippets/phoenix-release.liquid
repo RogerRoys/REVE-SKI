@@ -1,0 +1,20 @@
+{%- assign open_release = false -%}
+<div data-phoenix-limit role="status" style="font-size:14px;line-height:1.55;margin:12px 0">
+  {%- for size_variant in product.variants -%}
+    {%- if size_variant.id == 52188626452775 or size_variant.id == 52188626485543 -%}
+      {%- assign remaining = size_variant.inventory_quantity | at_least: 0 -%}
+      {%- unless size_variant.available -%}{%- assign remaining = 0 -%}{%- endunless -%}
+      <div data-release-id="{{ size_variant.id }}" data-left="{{ remaining }}">
+        <strong>{{ size_variant.option2 | escape }}</strong> &nbsp;·&nbsp;
+        {% if remaining > 0 %}
+          {%- assign open_release = true -%}
+          Pre-order · {{ remaining }} {% if remaining == 1 %}pair{% else %}pairs{% endif %} left
+        {% else %}
+          Sold out · <a style="text-decoration:underline" href="mailto:{{ shop.customer_email | default: shop.email | escape }}?subject=Phoenix%20{{ size_variant.option2 | url_encode }}%20restock&amp;body=Please%20notify%20me%20when%20Phoenix%20in%20size%20{{ size_variant.option2 | url_encode }}%20is%20available.">Notify me by email</a>
+        {% endif %}
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+  {% if open_release %}<p style="margin-top:6px">Pre-orders are paid in full at checkout and expected to ship the week of January 4.</p>{% endif %}
+</div>
+<input type="hidden" name="properties[Pre-order]" value="Expected to ship the week of January 4, 2027" disabled data-phoenix-property>

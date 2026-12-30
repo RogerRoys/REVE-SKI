@@ -2,6 +2,11 @@
 {%- liquid
   assign s = section.settings
   assign current = product.selected_or_first_available_variant
+  assign release_day = "now" | date: "%Y%m%d" | plus: 0
+  assign phoenix_release = false
+  if product.id == 10451889750311 and release_day < 20270104
+    assign phoenix_release = true
+  endif
   assign form_id = 'product-form-' | append: product.id | append: '-' | append: section.id
   assign chart_html = ''
   if s.show_chart
@@ -67,11 +72,16 @@
         <h1 class="rv-pdp__title">{{ product.title | escape }}</h1>
         <p class="rv-pdp__price" data-rv-price>{{ current.price | money }}{% if current.compare_at_price > current.price %} <s>{{ current.compare_at_price | money }}</s>{% endif %}</p>
       </div>
-      {%- if product.description != blank -%}<div class="rv-pdp__desc">{{ product.description }}</div>{%- endif -%}
+      {%- assign shown_description = product.description -%}
+      {%- if phoenix_release -%}
+        {%- assign shown_description = product.description | remove: '<p><strong>XS &amp; S restocking January 2</strong><br>Sign up to be notified</p>' -%}
+      {%- endif -%}
+      {%- if shown_description != blank -%}<div class="rv-pdp__desc">{{ shown_description }}</div>{%- endif -%}
 
       {%- form 'product', product, id: form_id, class: 'rv-pdp__form', novalidate: 'novalidate' -%}
                 <input type="hidden" name="id" value="{{ current.id }}">
         {%- render 'variant-picker', product: product, form_id: form_id, update_url: true, hide_sold_out_variants: false, selector_type: 'block', color_selector_type: 'color', size_chart_content: chart_html, size_chart_title: s.chart_title -%}
+        {% if phoenix_release %}{% render "phoenix-release", product: product %}{% endif %}
         <div class="rv-pdp__buy">
           <div class="rv-buy-row">
             <div class="rv-qty">
@@ -158,7 +168,12 @@
 
 </section>
 {%- comment -%} Theme quick buy: the "+" on product cards fetches this product page and reads #quick-buy-content {%- endcomment -%}
+{% if phoenix_release %}
+<script defer src="{{ 'phoenix-release.js' | asset_url }}"></script>
+<template id="quick-buy-content"><div class="quick-buy-modal__content" style="padding:2rem"><a class="rv-btn" href="{{ product.url }}">Phoenix · View sizes and availability</a></div></template>
+{% else %}
 {%- render 'reve-quick-buy', product: product, size_chart_content: chart_html, size_chart_title: s.chart_title -%}
+{% endif %}
 
 {% schema %}
 {

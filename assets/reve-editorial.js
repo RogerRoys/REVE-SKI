@@ -71,6 +71,12 @@
     function find(sel){ for(var i=0;i<data.length;i++){ var v=data[i], ok=true; for(var k=0;k<sel.length;k++){ if(v.options[k]!==sel[k]){ ok=false; break } } if(ok) return v } return null }
     function label(v){ return !v?btn.dataset.unavailable:(v.available?btn.dataset.add:btn.dataset.soldout) }
     function update(){
+      if (!groups.length && form.querySelector('[data-phoenix-limit]')) {
+        var active = data.find(function(item){ return String(item.id) === idInput.value });
+        btn.disabled = !active || !active.available;
+        btn.textContent = label(active);
+        return;
+      }
       var sel=selected(), v=find(sel);
       groups.forEach(function(g,k){ var l=$('[data-rv-selected]',g); if(l) l.textContent=sel[k]||'';
         $$('input',g).forEach(function(inp){ var t=sel.slice(); t[k]=inp.value; var m=find(t); inp.parentNode.classList.toggle('is-unavailable',!m||!m.available) }) });
