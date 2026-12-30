@@ -9,7 +9,9 @@
   endif
   assign initial_preorder = false
   if phoenix_release and current.available
-    if current.id == 52188626452775 or current.id == 52188626485543
+    if current.id == 52188626518311 and current.inventory_quantity <= 5
+      assign initial_preorder = true
+    elsif current.id == 52188626452775 or current.id == 52188626485543
       assign initial_preorder = true
     endif
   endif
@@ -87,7 +89,7 @@
       {%- form 'product', product, id: form_id, class: 'rv-pdp__form', novalidate: 'novalidate' -%}
                 <input type="hidden" name="id" value="{{ current.id }}">
         {%- render 'variant-picker', product: product, form_id: form_id, update_url: true, hide_sold_out_variants: false, selector_type: 'block', color_selector_type: 'color', size_chart_content: chart_html, size_chart_title: s.chart_title -%}
-        {% if phoenix_release %}{% render "phoenix-release", product: product %}{% endif %}
+        {% if phoenix_release %}{% render "phoenix-release", product: product, initial_preorder: initial_preorder %}{% endif %}
         <div class="rv-pdp__buy">
           <div class="rv-buy-row">
             <div class="rv-qty">

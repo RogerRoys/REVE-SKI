@@ -10,7 +10,9 @@
   endif
   assign initial_preorder = false
   if phoenix_release and current.available
-    if current.id == 52188626452775 or current.id == 52188626485543
+    if current.id == 52188626518311 and current.inventory_quantity <= 5
+      assign initial_preorder = true
+    elsif current.id == 52188626452775 or current.id == 52188626485543
       assign initial_preorder = true
     endif
   endif
@@ -54,7 +56,7 @@
             <input type="hidden" name="id" value="{{ current.id }}">
         {%- render 'variant-picker', product: product, form_id: form_id, update_url: false, hide_sold_out_variants: false, selector_type: 'block', color_selector_type: 'color', size_chart_content: chart_html, size_chart_title: s.chart_title -%}
             {% if phoenix_release %}
-              {% render 'phoenix-release', product: product %}
+              {% render 'phoenix-release', product: product, initial_preorder: initial_preorder %}
               <script defer src="{{ 'phoenix-release.js' | asset_url }}"></script>
             {% endif %}
             {%- render 'reve-atc', current: current, block_btn: true, initial_preorder: initial_preorder -%}
