@@ -3,6 +3,17 @@
   assign s = section.settings
   assign product = s.product
   assign current = product.selected_or_first_available_variant
+  assign release_day = "now" | date: "%Y%m%d" | plus: 0
+  assign phoenix_release = false
+  if product.id == 10451889750311 and release_day < 20270104
+    assign phoenix_release = true
+  endif
+  assign initial_preorder = false
+  if phoenix_release and current.available
+    if current.id == 52188626452775 or current.id == 52188626485543
+      assign initial_preorder = true
+    endif
+  endif
   assign form_id = 'rv-feat-form-' | append: section.id
   assign img = current.featured_media | default: product.featured_media
   assign chart_html = ''
@@ -30,7 +41,11 @@
         {%- if s.eyebrow != blank -%}<span class="rv-eyebrow rv-muted">{{ s.eyebrow | escape }}</span>{%- endif -%}
         <h2 class="rv-feat__title">{{ product.title | default: 'Your featured product' | escape }}</h2>
         {%- if product and s.show_price -%}<p class="rv-feat__price" data-rv-price>{{ current.price | money }}</p>{%- endif -%}
-        {%- if product.description != blank -%}<div class="rv-feat__desc">{{ product.description }}</div>{%- endif -%}
+      {%- assign shown_description = product.description -%}
+      {%- if phoenix_release -%}
+        {%- assign shown_description = product.description | remove: '<p><strong>XS &amp; S restocking January 2</strong><br>Sign up to be notified</p>' -%}
+      {%- endif -%}
+      {%- if shown_description != blank -%}<div class="rv-feat__desc">{{ shown_description }}</div>{%- endif -%}
       </div>
       {%- if product -%}
         <div class="rv-feat__buy">
@@ -38,7 +53,11 @@
                         <input type="hidden" name="quantity" value="1">
             <input type="hidden" name="id" value="{{ current.id }}">
         {%- render 'variant-picker', product: product, form_id: form_id, update_url: false, hide_sold_out_variants: false, selector_type: 'block', color_selector_type: 'color', size_chart_content: chart_html, size_chart_title: s.chart_title -%}
-            {%- render 'reve-atc', current: current, block_btn: true -%}
+            {% if phoenix_release %}
+              {% render 'phoenix-release', product: product %}
+              <script defer src="{{ 'phoenix-release.js' | asset_url }}"></script>
+            {% endif %}
+            {%- render 'reve-atc', current: current, block_btn: true, initial_preorder: initial_preorder -%}
           {%- endform -%}
           <div class="rv-feat__links">
             <button type="button" class="rv-wish-link" data-rv-wish="{{ product.handle }}" data-rv-keep-label="1" aria-pressed="false">{% render 'reve-icon', icon: 'heart' %}Add to wishlist</button>
