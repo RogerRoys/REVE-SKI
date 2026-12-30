@@ -161,6 +161,7 @@
     if (img && v.featured_media && v.featured_media.preview_image) {
       img.src = v.featured_media.preview_image.src.replace(/(\.[a-z]+)(\?.*)?$/i, '_1600x$1$2'); img.removeAttribute('srcset');
     }
+    if (btn && form.querySelector("[data-phoenix-limit]")) btn.dataset.add = [52188626452775, 52188626485543].includes(Number(v.id)) ? "Pre-order" : "Add to cart";
     if (btn) { btn.disabled = !v.available; btn.textContent = v.available ? (btn.dataset.add || 'Add to cart') : (btn.dataset.soldout || 'Sold out'); }
     var gallery = el.querySelector('[data-rv-gallery]');
     if (gallery) {

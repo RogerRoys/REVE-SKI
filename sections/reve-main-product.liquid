@@ -7,6 +7,12 @@
   if product.id == 10451889750311 and release_day < 20270104
     assign phoenix_release = true
   endif
+  assign initial_preorder = false
+  if phoenix_release and current.available
+    if current.id == 52188626452775 or current.id == 52188626485543
+      assign initial_preorder = true
+    endif
+  endif
   assign form_id = 'product-form-' | append: product.id | append: '-' | append: section.id
   assign chart_html = ''
   if s.show_chart
@@ -89,7 +95,7 @@
               <input type="number" name="quantity" value="1" min="1" max="99" inputmode="numeric" aria-label="Quantity">
               <button type="button" data-rv-qty="1" aria-label="Increase quantity">+</button>
             </div>
-            {%- render 'reve-atc', current: current -%}
+            {%- render 'reve-atc', current: current, initial_preorder: initial_preorder -%}
           </div>
           {%- if s.show_wishlist -%}
             <button type="button" class="rv-wish-link" data-rv-wish="{{ product.handle }}" data-rv-keep-label="1" aria-pressed="false">{% render 'reve-icon', icon: 'heart' %}Add to wishlist</button>
@@ -162,7 +168,7 @@
         <span class="rv-sticky__name">{{ product.title | escape }}</span>
         {%- unless product.has_only_default_variant -%}<span class="rv-sticky__variant" data-rv-sticky-variant>{{ current.title | escape }}</span>{%- endunless -%}
       </div>
-      <button type="button" class="rv-btn" data-rv-atc>Add to cart</button>
+      <button type="button" class="rv-btn" data-rv-atc>{% if initial_preorder %}Pre-order{% elsif current.available %}Add to cart{% else %}Sold out{% endif %}</button>
     </div>
   {%- endif -%}
 

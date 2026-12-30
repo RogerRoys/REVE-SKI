@@ -8,7 +8,7 @@
     var qty = form.querySelector('input[name="quantity"]');
     var property = form.querySelector('[data-phoenix-property]');
     var sticky = document.querySelector('[data-rv-sticky="' + panel.dataset.rvProduct + '"] [data-rv-atc]');
-    var normal = button.dataset.add;
+    var normal = "Add to cart";
     function getLimit() {
       var row = note.querySelector('[data-release-id="' + id.value + '"]');
       return row ? Number(row.dataset.left) : null;
